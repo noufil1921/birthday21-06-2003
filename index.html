@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Birthday Surprise</title>
+
+<!-- PASSWORD SCRIPT -->
+<script>
+var password = "dear1921";
+var attempt = prompt("Enter the password to view the birthday surprise:");
+if(attempt !== password){
+  alert("Wrong password! Access denied.");
+  window.location = "https://www.google.com";
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+@keyframes gradientBG {0% {background-position:0% 50%;}50% {background-position:100% 50%;}100% {background-position:0% 50%;}}
+body{margin:0;font-family:Arial;text-align:center;background:linear-gradient(270deg,#ff758c,#ff7eb3,#f6d365,#fda085);background-size:800% 800%;animation:gradientBG 15s ease infinite;color:white;padding:30px;overflow-x:hidden;}
+h1,h2{margin:10px 0;}
+button{padding:12px 20px;margin:8px;border:none;border-radius:20px;font-size:16px;cursor:pointer;background:white;color:#ff4081;transition:0.2s;}
+button:hover{transform:scale(1.1);background:#fff0f5;}
+.hidden{display:none;}
+#wishBox,#foodWish,#danceWish,#surpriseWish{margin-top:25px;font-size:20px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px;}
+.cake-container{position:relative;margin:20px auto;width:150px;height:150px;cursor:pointer;}
+.cake{width:100%;height:100%;background:#ffcc99;border-radius:15px;position:absolute;top:0;left:0;display:flex;align-items:center;justify-content:center;font-size:60px;}
+.slices{position:absolute;width:50%;height:50%;background:#ff9999;border-radius:50%;top:25%;left:25%;transform:scale(0);transition: transform 0.5s ease;}
+.balloon{position:absolute;bottom:-100px;width:50px;height:70px;border-radius:50%;animation:float 8s infinite;}
+@keyframes float{0%{transform:translateY(0);}100%{transform:translateY(-100vh);}}
+</style>
+</head>
+<body>
+
+<!-- Start Page -->
+<div id="startPage">
+<h1>🎉 Syed Noufil Ahmed 🎉</h1>
+<p>Welcome! Click below to start the birthday celebration 🎂</p>
+<button onclick="goCake()">Start Celebration</button>
+</div>
+
+<!-- Cake Page -->
+<div id="cakePage" class="hidden">
+<h2 id="cakeHello"></h2>
+<div class="cake-container" onclick="cutCake()">
+<div class="cake">🎂</div>
+</div>
+<p>Click the cake to cut it! 🎉</p>
+</div>
+
+<!-- Mood Page -->
+<div id="moodPage" class="hidden">
+<h2>😊 Choose Your Mood</h2>
+<div class="grid">
+<button onclick="mood('happy')">😄 Happy</button>
+<button onclick="mood('sad')">😢 Sad</button>
+<button onclick="mood('angry')">😡 Angry</button>
+<button onclick="mood('funny')">😂 Funny</button>
+<button onclick="mood('excited')">🤩 Excited</button>
+<button onclick="mood('lazy')">😴 Lazy</button>
+</div>
+<button onclick="nextPage('foodPage')">Next</button>
+<div id="wishBox"></div>
+</div>
+
+<!-- Food Page -->
+<div id="foodPage" class="hidden">
+<h2>🍔 Choose Your Food</h2>
+<div class="grid">
+<button onclick="food('cake')">🍰 Cake</button>
+<button onclick="food('pizza')">🍕 Pizza</button>
+<button onclick="food('burger')">🍔 Burger</button>
+<button onclick="food('icecream')">🍦 Ice Cream</button>
+</div>
+<button onclick="nextPage('dancePage')">Next</button>
+<div id="foodWish"></div>
+</div>
+
+<!-- Dance Page -->
+<div id="dancePage" class="hidden">
+<h2>💃 Choose Dance</h2>
+<div class="grid">
+<button onclick="dance('solo')">💃 Solo Dance</button>
+<button onclick="dance('couple')">👯 Couple Dance</button>
+</div>
+<button onclick="nextPage('surprisePage')">Next</button>
+<div id="danceWish"></div>
+</div>
+
+<!-- Surprise Page -->
+<div id="surprisePage" class="hidden">
+<h2>🎁 Surprise Section</h2>
+<div class="grid">
+<button onclick="gift()">🎁 Gift</button>
+<button onclick="balloons()">🎈 Balloons</button>
+<button onclick="musicPlay()">🎶 Music</button>
+</div>
+<button onclick="nextPage('finalPage')">Finish</button>
+<div id="surpriseWish"></div>
+</div>
+
+<!-- Final Page -->
+<div id="finalPage" class="hidden">
+<h2>🎉 Happy Birthday Syed Noufil Ahmed! 🎂💖</h2>
+<p>Wishing you a day full of joy, love, and surprises!</p>
+
+<br><br>
+<button onclick="secretMsg()">💌 Open Secret Message</button>
+<p id="secretText" style="display:none;font-size:20px;">
+You are one of the most special person in my life 💖  
+May Allah always keep you happy and smiling.humesha merai asspss rhynai bhut has bhut ehm ho tum meraii lye loveusomuch💖  
+Happy Birthday once again 🎂
+</p>
+</div>
+
+<audio id="birthdaySong" loop>
+<source src="https://actions.google.com/sounds/v1/ambiences/birthday_candles.ogg" type="audio/ogg">
+</audio>
+
+<script>
+let songPlayed=false;
+
+function goCake(){
+  document.getElementById('startPage').classList.add('hidden');
+  document.getElementById('cakePage').classList.remove('hidden');
+  document.getElementById('cakeHello').innerHTML='🎉  Syed Noufil Ahmed! my friend my bestie my dushmandost my ego wla my moodi person my sb kxhh happiest 23rd chapter of ur life🎂💖 Let\'s cut the cake and celebrate! 🎂';
+  confetti({particleCount:200,spread:120});
+  if(!songPlayed){document.getElementById('birthdaySong').play(); songPlayed=true;}
+}
+
+function cutCake(){
+  confetti({particleCount:300,spread:160});
+  setTimeout(()=>{document.getElementById('cakePage').classList.add('hidden'); document.getElementById('moodPage').classList.remove('hidden');},800);
+}
+
+function nextPage(pageId){
+  let pages=['startPage','cakePage','moodPage','foodPage','dancePage','surprisePage','finalPage'];
+  pages.forEach(p=>document.getElementById(p).classList.add('hidden'));
+  document.getElementById(pageId).classList.remove('hidden');
+  if(pageId=='finalPage'){fireworks();}
+}
+
+function mood(type){
+  let msg='';
+  if(type=='happy') msg='😄 Ohho Khush ho! Good yaar, good honai chahiye! Birthday hai, Yahoo! Enjoy kriangyyyyy, party kraingy, Happy Happy Happyyyy! “Happy Birthday! Allah tumhe itni khushiyan de ke tumhari smile dekh kar log sochein ke shayad free biryani mil rahi hai 😄🎂';
+  if(type=='sad') msg='😢 Kya huwa? Udas q ho? Btao mujhe! Hein kisnai mara? Naam btaooo! AJ gya wo kaam sai...“Sad mat ho, aaj tumhara birthday hai. Allah tumhari life ko itni khushiyon se bhar de ke sadness ko entry hi na mile.”';
+  if(type=='angry') msg='😡 “Agar aaj gussa aa raha hai to candles bujha kar imagine karo ke problems jal rahi hain Sarai huwi sakal q bana rkhi hai? Hein birthday hai! Khush raho, hasty raho yrr!';
+  if(type=='funny') msg='😂 Ye q choose kia? Bhut funny choose krrhy! Kheriat moodi bhuddd...“Aaj tum ek saal aur bade ho gaye… par tension nahi, dikhte abhi bhi young ho';
+  if(type=='excited') msg='🤩 Kis cheez ki excitement hai? Bae hain, birthday haina! Thk hai, bss ek he din hau, betaaa!';
+  if(type=='lazy') msg='😴 Lazy ho sust ho, aur tumhara birthday b lazy hai! Saal mai ek Baar ata hai yrr ajeeb!';
+  document.getElementById('wishBox').innerHTML=msg;
+  confetti({particleCount:150,spread:100});
+}
+
+function food(type){
+  let msg='';
+  if(type=='cake') msg='🍰 Itna meetha mat khao, suit nhi kryga! Krwaaaa kharaila chocolate person! “Happy Birthday! Dua hai Allah tumhari life ko cake ki tarah sweet bana de aur problems ko candles ki tarah ek phoonk me uda de';
+  if(type=='pizza') msg='🍕 Cheesy boy, cheesy lover, ka birthday! Ehmmm...“Happy Birthday! Dua hai Allah tumhari life pizza ki tarah ho — har slice me khushi aur success mile 😄”';
+  if(type=='burger') msg='🍔 Burger bxhy kia huty hain? Btaya nhi tumnai, Hein btao bhudddddd! Dua hai Allah tumhari life burger ki tarah full ho — upar happiness, beech me success aur niche sukoon';
+  if(type=='icecream') msg='🍦 Ye tw psnd hai! Ice cream yrr merai sth khanaaaaa naaaa “Aaj ice cream itni khao ke brain freeze ho jaye aur problems bhi freeze ho jayein itni b nhi k bimar prh jao “Happy Birthday! Dua hai Allah tumhari life ice cream ki tarah cool aur sweet bana de';
+  document.getElementById('foodWish').innerHTML=msg;
+  confetti({particleCount:150,spread:100});
+}
+
+function dance(type){
+  let msg='';
+  if(type=='solo') msg='💃 Solo dance? Wah! merai sth krlo';
+  if(type=='couple') msg='😡 Couple dance q choose kiya? Option available nhi hai, brhai mhrbani dosra option select krain get lost!';
+  document.getElementById('danceWish').innerHTML=msg;
+  confetti({particleCount:150,spread:100});
+}
+
+function gift(){document.getElementById('surpriseWish').innerHTML='🎁  Surprise! Kya chahiye jo mangaogy dungi bol bxha kia chahiye? “Happy Birthday! Dua hai Allah tumhe itne gifts de ke unhe kholte kholte hi next birthday aa jaye 😄🎁 bss lrkiyo k na ho usmai ek b'; confetti({particleCount:150,spread:100});}
+
+function balloons(){
+  document.getElementById('surpriseWish').innerHTML='🎈 in colourful balloons ki trha hr lamha zindagi ka colorful hojye khushiyo sai brha hasta musqurata hojyeeeeeeeeeee Dua hai tumhari khushiyan balloons ki tarah itni upar jayein lots of loveeeee u💖💖💖💖!';
+  for(let i=0;i<15;i++){
+    let b=document.createElement('div');
+    b.className='balloon';
+    b.style.left=Math.random()*100+'%';
+    b.style.background='hsl('+Math.random()*360+',70%,60%)';
+    b.style.animationDuration=(5+Math.random()*5)+'s';
+    document.body.appendChild(b);
+  }
+  confetti({particleCount:150,spread:100});
+}
+
+function musicPlay(){let song=document.getElementById('birthdaySong'); song.play(); document.getElementById('surpriseWish').innerHTML='🎶 Happy Birthday to u g cake shake hai tw phir bulao g esaai he tum bhudai huty rhaogy hum dost kia mtlb btao ggggggggggggggggggg chalo chalo chaloooooo baeee treat do treat do i want treatttttt😄😄!'; confetti({particleCount:150,spread:100});}
+
+function secretMsg(){document.getElementById("secretText").style.display="block"; confetti({particleCount:200,spread:120});}
+
+function fireworks(){let duration=5000; let end=Date.now()+duration; (function frame(){confetti({particleCount:5,angle:60,spread:55,origin:{x:0}}); confetti({particleCount:5,angle:120,spread:55,origin:{x:1}}); if(Date.now()<end){requestAnimationFrame(frame);}})();}
+</script>
+
+</body>
+</html>
